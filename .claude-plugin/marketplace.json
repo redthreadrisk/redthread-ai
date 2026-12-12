@@ -1,0 +1,14 @@
+{
+  "name": "redthread",
+  "owner": { "name": "RedThread", "email": "dev@redthreadrisk.com" },
+  "metadata": { "description": "RedThread plugins: check people and companies against official sanctions, debarment and enforcement lists." },
+  "plugins": [
+    {
+      "name": "redthread",
+      "source": "./plugins/redthread",
+      "description": "Screen people and companies against official sanctions, debarment, enforcement and PEP lists, with deep coverage of India. Every match links to its official source.",
+      "category": "compliance",
+      "keywords": ["sanctions", "debarment", "blacklist", "pep", "kyc", "kyb", "aml", "due-diligence", "india", "vendor-check"]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "redthread": { "type": "http", "url": "https://api.redthreadrisk.com/mcp" }
+  }
+}

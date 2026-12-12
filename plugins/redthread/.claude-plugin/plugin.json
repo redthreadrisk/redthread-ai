@@ -1,0 +1,10 @@
+{
+  "name": "redthread",
+  "version": "1.0.0",
+  "description": "Screen people and companies against official sanctions, debarment, enforcement and PEP lists, with deep coverage of India. Every match links to its official source.",
+  "author": { "name": "RedThread", "email": "dev@redthreadrisk.com", "url": "https://redthreadrisk.com" },
+  "homepage": "https://redthreadrisk.com/ai-assistants",
+  "repository": "https://github.com/redthreadrisk/redthread-ai",
+  "license": "MIT",
+  "keywords": ["sanctions", "debarment", "blacklist", "pep", "kyc", "kyb", "aml", "due-diligence", "india", "vendor-check"]
+}
