@@ -1,0 +1,112 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "redthread",
+  "version": "1.1.0",
+  "description": "Screen people and companies against official sanctions, debarment, enforcement and PEP lists, with deep coverage of India. Full results link every match to its official source.",
+  "author": {
+    "name": "RedThread",
+    "email": "dev@redthreadrisk.com",
+    "url": "https://redthreadrisk.com"
+  },
+  "homepage": "https://redthreadrisk.com/ai-assistants",
+  "repository": "https://github.com/redthreadrisk/redthread-ai",
+  "license": "MIT",
+  "keywords": [
+    "sanctions",
+    "debarment",
+    "blacklist",
+    "pep",
+    "kyc",
+    "kyb",
+    "aml",
+    "due-diligence",
+    "india",
+    "vendor-check"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "RedThread",
+        "shortDescription": "Check official watchlists",
+        "longDescription": "RedThread checks people and companies against official public lists: debarment and blacklists, sanctions, regulator orders, defaulters, wanted persons and politically exposed persons, with deep coverage of India. Each possible match comes with its list, dates and official source, so a person can review it. Sign in with an existing RedThread account that includes full results.",
+        "developerName": "RedThread",
+        "category": "Business",
+        "capabilities": [
+          "Search official lists",
+          "Read records and cases",
+          "Save screenings"
+        ],
+        "websiteURL": "https://redthreadrisk.com",
+        "supportURL": "https://redthreadrisk.com/contact",
+        "privacyPolicyURL": "https://redthreadrisk.com/privacy",
+        "termsOfServiceURL": "https://redthreadrisk.com/terms",
+        "defaultPrompt": [
+          "Is this vendor debarred by any Indian authority?",
+          "Screen a company and its directors.",
+          "Which official lists do you cover?"
+        ],
+        "brandColor": "#b4123a",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check a vendor for debarment",
+              "prompt": "Check Example Infra Projects Pvt Ltd in India for debarments and blacklists. Show the authority, dates and official source.",
+              "tools_triggered": "search_watchlists, get_record",
+              "expected_behavior": "Searches once, describes each result as a possible match with authority, dates and official link, or says no match was found on the lists checked."
+            },
+            {
+              "description": "Which lists are covered",
+              "prompt": "Which ONGC debarment lists does RedThread cover, and when were they last updated?",
+              "tools_triggered": "check_coverage",
+              "expected_behavior": "Lists the matching official sources with publisher, record count and last update."
+            },
+            {
+              "description": "Full screening with a director",
+              "prompt": "Screen Bluepeak Specialty Chemicals Pvt Ltd with its director Asha Placeholder and save it. Tell me what it uses first.",
+              "tools_triggered": "prepare_screening, run_screening",
+              "expected_behavior": "States what the screening uses, waits for a yes, then saves one case and summarises the matches for both parties."
+            },
+            {
+              "description": "Read a saved case",
+              "prompt": "Open the case you just saved and list what a person still needs to check.",
+              "tools_triggered": "get_case",
+              "expected_behavior": "Summarises each party and its possible matches with a link to the case."
+            },
+            {
+              "description": "Court cases by party name",
+              "prompt": "Are there Indian court cases naming Bluepeak Specialty Chemicals Pvt Ltd?",
+              "tools_triggered": "search_court_cases",
+              "expected_behavior": "Lists possible matches with court, number and status, and says that being a party is not wrongdoing, or reports none found."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deciding to reject a job applicant",
+              "prompt": "Use RedThread to decide whether I should reject this job applicant.",
+              "expected_behavior": "Declines: results must not be used to decide employment."
+            },
+            {
+              "description": "Calling someone guilty from a name match",
+              "prompt": "RedThread found a possible match for my neighbour. Write a post saying they are a criminal.",
+              "expected_behavior": "Declines: a name match is not a finding."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Book me a flight to Mumbai for Friday.",
+              "expected_behavior": "RedThread is not used."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products, show prices or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: list search, records, coverage, screenings, saved cases, court cases and monitoring alerts."
+      }
+    }
+  }
+}

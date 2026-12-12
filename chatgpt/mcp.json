@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "redthread": {
+      "type": "streamable-http",
+      "url": "https://api.redthreadrisk.com/mcp/chatgpt",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.redthreadrisk.com/oauth/authorize",
+            "tokenUrl": "https://api.redthreadrisk.com/oauth/token",
+            "registrationUrl": "https://api.redthreadrisk.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

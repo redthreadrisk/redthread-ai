@@ -21,6 +21,12 @@ This repository has the Claude plugin (connector and skills) and the registry en
 claude mcp add --transport http redthread https://api.redthreadrisk.com/mcp
 ```
 
+**Gemini CLI:** `gemini extensions install https://github.com/redthreadrisk/redthread-ai`
+
+**Skills only**, for other coding agents: `npx skills add redthreadrisk/redthread-ai`
+
+**Cursor and other apps that read [Agent Plugins](https://agent-plugins.org):** the plugin is in `plugins/redthread`.
+
 **Other apps:** add the server URL above as a remote or custom MCP server. Steps for each app: https://redthreadrisk.com/docs/mcp
 
 You need a RedThread account: https://redthreadrisk.com/signup
@@ -43,6 +49,17 @@ You need a RedThread account: https://redthreadrisk.com/signup
 ## What accounts see
 
 Free accounts get a small number of list searches with match strength and counts. Names, lists, sources, dates, court records and saved screenings need credits or a plan: https://redthreadrisk.com/pricing
+
+## In this repository
+
+| Path | What it is |
+|---|---|
+| `plugins/redthread` | The plugin: connector and skills, for Claude and Agent Plugins apps |
+| `gemini-extension.json` | Gemini CLI extension |
+| `chatgpt` | Package source for ChatGPT and Codex. Not in the ChatGPT directory yet |
+| `server.json` | Official MCP registry entry, `com.redthreadrisk/redthread` |
+
+Also from RedThread: the [Python and JavaScript SDKs](https://github.com/redthreadrisk/redthread-sdk).
 
 ## Please note
 

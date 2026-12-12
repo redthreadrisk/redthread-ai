@@ -1,0 +1,10 @@
+{
+  "name": "redthread",
+  "version": "1.1.0",
+  "description": "Screen people and companies against official sanctions, debarment, enforcement and PEP lists, with deep coverage of India. Full results link every match to its official source.",
+  "mcpServers": {
+    "redthread": {
+      "httpUrl": "https://api.redthreadrisk.com/mcp"
+    }
+  }
+}

@@ -3,8 +3,16 @@
   "name": "com.redthreadrisk/redthread",
   "title": "RedThread",
   "description": "Check people and companies on official debarment, sanctions and enforcement lists, deep in India.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://redthreadrisk.com/ai-assistants",
-  "repository": { "url": "https://github.com/redthreadrisk/redthread-ai", "source": "github" },
-  "remotes": [{ "type": "streamable-http", "url": "https://api.redthreadrisk.com/mcp" }]
+  "repository": {
+    "url": "https://github.com/redthreadrisk/redthread-ai",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.redthreadrisk.com/mcp"
+    }
+  ]
 }
